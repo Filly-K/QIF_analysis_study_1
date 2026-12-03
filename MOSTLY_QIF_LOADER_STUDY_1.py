@@ -136,26 +136,9 @@ def _resolve_base_dir_study1(*, machine: str | None, base_dir: str | None) -> st
     if base_dir:
         return base_dir
 
-    m = (machine or "").strip().lower()
-    if m in {"g", "griffith"}:
-        machine_key = "griffith"
-    elif m in {"l", "legion"}:
-        machine_key = "legion"
-    else:
-        machine_key = "legion"  # sensible default
-
-    candidates: list[str] = []
-
-    if machine_key == "legion":
-        candidates += [
-            r"C:\Users\filip\OneDrive\Griffith PhD Legion\Study 1\data",
-            r"C:\Users\Filip\OneDrive\Griffith PhD Legion\Study 1\data",
-        ]
-    else:
-        # ✔️ Griffith machine (confirmed path)
-        candidates += [
-            r"D:\OneDrive\Griffith PhD Legion\Study 1\data",
-        ]
+    # Retain machine for call compatibility; private machine paths are not bundled.
+    configured = os.environ.get("QIF_DATA_ROOT")
+    candidates = [configured] if configured else ["./data"]
 
     for p in candidates:
         if os.path.exists(p):
@@ -166,7 +149,7 @@ def _resolve_base_dir_study1(*, machine: str | None, base_dir: str | None) -> st
         "Could not auto-resolve Study 1 base_dir.\n"
         f"machine={machine!r}\n"
         f"Tried:{tried}\n"
-        "Fix: pass base_dir=... explicitly OR add the correct path to candidates."
+        "Fix: pass base_dir=... explicitly or set QIF_DATA_ROOT."
     )
 
 
@@ -183,7 +166,7 @@ def load_qif_study1_data(
     """
     Load all QIF-related data for Study 1 (test–retest, no DEXA).
 
-    participant_code is a STRING (e.g., 'f_kolodziej').
+    participant_code is a STRING (e.g., 'participant_001').
     visit is a STRING: 'V1' or 'V2'.
 
     Directory layout (per visit):

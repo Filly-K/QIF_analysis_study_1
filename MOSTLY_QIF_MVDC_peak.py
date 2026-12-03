@@ -39,7 +39,7 @@ def get_baseline_mvdc_peak_torque(
     ----------
     results_mvdc : str
         Path to the MVDC results directory, e.g.:
-        "C:/Users/filip/OneDrive/Griffith PhD Legion/Study 1/data/V1/results/f_kolodziej/MVDC"
+        "./data/V1/results/participant_001/MVDC"
     return_full_df : bool, default False
         If True, returns (baseline_peak_torque, df_qif_MVDC_results).
         If False, returns only baseline_peak_torque as a float.
@@ -182,7 +182,7 @@ def build_qif_target_torque(
 # Example usage:
 if __name__ == "__main__":
     # Example path (adjust to your actual results folder)
-    results_mvdc_path = r"C:\Users\filip\OneDrive\Griffith PhD Legion\Study 1\data\V1\results\f_kolodziej\MVDC"
+    results_mvdc_path = "./data/V1/results/participant_001/MVDC"
 
     try:
         # Get just the baseline peak torque

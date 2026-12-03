@@ -108,7 +108,7 @@ def build_anthro_like_dexa(df_row):
 # STUDY 2 LOADER (original logic, slight tidy)
 # ---------------------------------------------------------------------
 def load_qif_study2_data(condition, participant_id,
-                         base_dir=r"C:\Users\filip\OneDrive\Griffith PhD Legion\Study 2\data"):
+                         base_dir="./data_study2"):
     """
     Load all QIF-related data for Study 2 (FOR vs PLA) for a given participant.
 
@@ -239,7 +239,7 @@ def load_qif_study2_data(condition, participant_id,
 def load_qif_study1_data(
     visit,
     participant_code,
-    base_dir=r"C:\Users\filip\OneDrive\Griffith PhD Legion\Study 1\data",
+    base_dir="./data",
 ):
     """
     Load all QIF-related data for Study 1 (test–retest, no DEXA).
